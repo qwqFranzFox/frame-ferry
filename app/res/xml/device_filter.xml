@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Camera filter for android.hardware.usb.action.USB_DEVICE_ATTACHED.
+     0x054C = 1356 Sony, 0x079C = 1948 ILCE-6300 in PC Remote mode. -->
+<resources>
+    <usb-device vendor-id="1356" product-id="1948" />
+</resources>
