@@ -55,9 +55,10 @@ D/E 共用的绘制方式：`Theme.round()` 在 `sketch` 下返回 `SketchBox`�
 
 ### Brand（品牌标记）
 
-CTO 手写的 α6300，源图在 `app/brand/handwriting.png`。`make_icons.py` 把纸底按亮度转成 alpha，
-生成桌面图标（浅色纸面 + 墨迹、单色层）与 App 内标记：小尺寸只用 α 单字（`brand_alpha`），
-完整字迹留给空态（`brand_hand`），颜色由皮肤 tint。见 ADR-0009。
+Frame Ferry：手绘取景框（四角括号）+ 传递箭头，由 `app/brand/make_icons.py` 直接绘制（PIL），
+生成桌面图标（纸面 + 墨迹、单色层）与 App 内标记：小尺寸用 `brand_mark_small`（26 dp），
+空态用 `brand_mark`，颜色由皮肤 tint。旧的 CTO 手写 α6300 扫描件 `app/brand/handwriting.png`
+保留为设计史料，不再参与出包。见 ADR-0010。
 
 ### Capture pipeline（取图流水线）
 

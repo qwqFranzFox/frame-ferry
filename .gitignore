@@ -4,3 +4,14 @@ out/
 *.apk
 .gradle/
 local.properties
+
+# signing material and local logs -- never commit these
+*.jks
+*.keystore
+*.log
+
+# IDE / OS noise
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

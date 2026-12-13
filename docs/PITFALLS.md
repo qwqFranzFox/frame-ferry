@@ -58,3 +58,11 @@
 4. 拔电池
 
 **不要**用 `libusb_reset_device` / 端口重置：设备还在总线上，但 PTP 完全不响应，比原来更糟。
+
+## 8. 改 USB 模式后不重启相机
+
+`USB Connection` 从 MTP / 海量存储切到 PC Remote 后，A6300 不会当场重新枚举：
+Android 总线上会一直空着（`/sys/bus/usb/devices` 只有根 hub），App 日志是
+`usb devices: 0`，系统也不会弹「打开方式」。
+
+只拔插线有时不够，**关机再开机**才稳；切回 MTP / 海量存储也一样。

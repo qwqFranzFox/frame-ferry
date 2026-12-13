@@ -30,7 +30,7 @@ CloseSession → 静置 → OpenSession + 握手 + 0x1001
 照片同时进入 App 自己的**图库**（按拍摄日期分组，`Pictures/A6300/` 的 MediaStore 视图；
 RAW+JPEG 合成一格，角标 `RAW+J` / `JPEG` / `RAW`，见 `docs/adr/0005-gallery-pairs-raw-jpeg.md`）。
 
-当前发布身份：`dev.a6300.companion`，版本唯一来源是 `app/version.properties`。
+当前发布身份：包名 `dev.frame.ferry`，显示名 **Frame Ferry**（中文「帧渡」）；版本唯一来源是 `app/version.properties`。
 配套阅读：`docs/PROTOCOL.md`（协议事实）、`docs/PITFALLS.md`（会让相机锁死的操作）、
 `CONTEXT.md`（领域词汇）、`docs/adr/`（已定决策，别反复推翻）。
 
@@ -67,10 +67,10 @@ RAW+JPEG 合成一格，角标 `RAW+J` / `JPEG` / `RAW`，见 `docs/adr/0005-gal
 ./app/build.sh                 # aapt2 compile/link -> javac -> d8 -> zipalign -> apksigner
 ./app/build.sh test            # 纯 JVM 测试：无设备、无相机（当前 148 项断言）
 ./app/build.sh install         # 构建 + adb install -r + 启动
-./app/build.sh release         # 发布签名，需要 A6300_KEYSTORE / *_PASS / *_ALIAS
+./app/build.sh release         # 发布签名，需要 FRAME_FERRY_KEYSTORE / *_PASS / *_ALIAS
 ```
 
-产物：`out/a6300-companion-v<version>.apk`（`out/` 与 `app/build/` 都已 gitignore）。
+产物：`out/frame-ferry-v<version>.apk`（`out/` 与 `app/build/` 都已 gitignore）。
 依赖 Android SDK：`build-tools/36.0.0`、`platforms/android-36`、JDK（`javac --release 11`）。
 `app/build/debug.keystore` 会在首次构建时自动生成并复用。
 
@@ -78,12 +78,12 @@ RAW+JPEG 合成一格，角标 `RAW+J` / `JPEG` / `RAW`，见 `docs/adr/0005-gal
 并生成 `BuildConfig.java`（`VERSION_NAME` / `VERSION_CODE`），不要再在别处写死版本号。
 
 **加资源**：`res/` 里的资源由 `aapt2 link --java build/gen` 生成 `R.java`；
-新代码放在 `app/src/dev/a6300/companion/`，子包是 `core` / `data` / `ui`。
+新代码放在 `app/src/dev/frame/ferry/`，子包是 `core` / `data` / `ui`。
 纯逻辑（编码、命名、日期分组）不要引用 Android 类——它们要能被 `app/test` 直接测。
 
 **调试时看哪里**：日志抽屉默认**隐藏**（界面上只留拍摄相关的东西）——
-**长按左上角的 A6300 标识**显示，抽屉里点「隐藏」收起。也可以
-`adb logcat -s a6300`（tag 固定为 `a6300`，旧版本是 `a6300probe`）。
+**长按左上角的 Frame Ferry 标识**显示，抽屉里点「隐藏」收起。也可以
+`adb logcat -s frameferry`（tag 固定为 `frameferry`；v1.1.0 及更早是 `a6300`）。
 
 **连接语义**：从桌面启动默认停在「未连接」，点「连接」才扫描、申请权限、打开相机；
 只有 USB 的 `USB_DEVICE_ATTACHED`（系统「打开方式」）进入时自动连接（2026-12-06 用户实测正常）。
@@ -112,10 +112,11 @@ SharedPreferences），关掉的格式在 `CameraController.pull()` 里读完即
 `loadThumbnail`：部分 OEM（2026-12-07 的 OnePlus / Android 16）会返回带上下黑边的方形图，
 一放到纸面皮肤上就露馅。
 
-**品牌标记**：桌面图标与 App 内的 α6300 都来自 `app/brand/handwriting.png`（CTO 手写扫描）。
-`python3 app/brand/make_icons.py` 生成 `res/drawable-xxxhdpi/ic_launcher_{foreground,monochrome}.png`
-与 `res/drawable-nodpi/brand_{hand,alpha}.png`；**不要手改这些 PNG**。小于 32 dp 只用 α 单字
-（`brand_alpha`），完整字迹留给空态。见 ADR-0009。
+**品牌标记**：Frame Ferry 的标记（手绘取景框 + 传递箭头）由 `app/brand/make_icons.py` 直接绘制，
+不是扫描件。`python3 app/brand/make_icons.py` 生成 `res/drawable-xxxhdpi/ic_launcher_{foreground,monochrome}.png`
+与 `res/drawable-nodpi/brand_mark{,_small}.png`；**不要手改这些 PNG**。标题用 26 dp 的
+`brand_mark_small`，空态用 `brand_mark`，颜色由皮肤 tint。旧的 `app/brand/handwriting.png`
+（手写 α6300）只作设计史料，不再参与出包。见 ADR-0010。
 
 **宽屏（平板）**：`Breakpoints.wide()` = 宽度 ≥ 700 dp 且最小宽 ≥ 600 dp，只在平板上成立
 （手机横屏也不会触发，见 ADR-0006）。满足时导航变成左侧图标栏、拍摄屏变两栏、图库 4–6 列。
@@ -165,7 +166,7 @@ OpenSession(1)
 ## 4. 代码地图
 
 ```
-app/src/dev/a6300/companion/
+app/src/dev/frame/ferry/
   MainActivity.java        壳：USB 权限、两屏 / 宽屏骨架、全屏、生命周期
   core/                    相机链路（不引用任何 ui/ 包）
     CameraController.java  唯一 worker 线程：事件 → 取图 → 取景 → 安全关闭
@@ -195,7 +196,7 @@ app/src/dev/a6300/companion/
     Breakpoints.java       宽屏与平板的判定（≥700 dp 宽 + ≥600 dp 最小宽；纯）
     GridView.java          图库列数与格子大小（纯）
     Widgets.java / TrackBar.java
-app/brand/                 手写 α6300 源图 + make_icons.py（图标与品牌标记的唯一来源）
+app/brand/                 Frame Ferry 标记生成脚本 + 历史手写扫描（不参与出包）
 app/test/                  纯 JVM 测试（`./app/build.sh test`）
 ```
 
@@ -224,6 +225,7 @@ app/test/                  纯 JVM 测试（`./app/build.sh test`）
 | 点「断开」后按钮迟钝 1–5 秒 | 正常：正在完成当前对象再关会话，避免半截传输把相机卡住 |
 | 图库日期不对 | 检查 JPEG 的 EXIF `DateTimeOriginal`；ARW 没有解析，回退到拉取时间 |
 | 状态栏/全屏错位 | 只用 `fitsSystemWindows` + `SYSTEM_UI_FLAG_*`；targetSdk 34，不要改成 35+ 的强制边到边 |
+| 插上相机没反应，日志 `usb devices: 0` | 相机没开机，或改过 `USB Connection` 没关机重启；MTP/海量存储是别的 PID，App 只认 079c |
 
 ---
 
@@ -232,5 +234,6 @@ app/test/                  纯 JVM 测试（`./app/build.sh test`）
 - **不要**把索尼的二进制、固件、解密结果、反编译代码、密钥加进本仓库，
   也不要贴进 issue / 评论。
 - 本 App 与 Sony 无关联；不要在名字、图标、文案里暗示官方。
+- 主名称/图标不要使用 `Sony`、`α`、`A6300`、`ILCE`；型号只放在副标题/兼容性说明里。
 - 协议知识以**黑盒观测**（抓包、行为）为依据描述，不要引用反编译产物。
 - 修改相机状态的自动功能不要加。

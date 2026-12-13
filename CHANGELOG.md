@@ -4,6 +4,31 @@
 `MAJOR.MINOR.PATCH`。当前约定 `versionCode = MAJOR*10000 + MINOR*100 + PATCH`
 （1.0.0 → 10000），两个值都写在同一处：`app/version.properties`。
 
+## 1.2.0 — 2026-12-14
+
+### 变更
+
+- **应用更名为 Frame Ferry（中文「帧渡」）**：桌面标签、关于页、README 同步；理由与备选方案见
+  `docs/adr/0010-frame-ferry-identity.md`。
+- **包名改为 `dev.frame.ferry`**：Java 包（`app/src/dev/frame/ferry/`）、主题 `Theme.FrameFerry`、
+  日志 tag `frameferry`、发布签名环境变量 `FRAME_FERRY_*` 一并改名。对系统来说是一个新应用，
+  旧 `dev.a6300.companion` 不会被覆盖。发布前没有外部用户，这是改安装 ID 的唯一窗口；见
+  `docs/adr/0011-package-id-frame-ferry.md`。
+- **新品牌标记**：手绘取景框 + 传递箭头，桌面图标与 App 内标记不再使用手写 α6300；旧扫描件
+  保留为设计史料，不参与出包。图标由 `app/brand/make_icons.py` 直接绘制。
+- 关于页明确「不是遥控快门，不控制相机」「为 ILCE-6300 做的，其他 A6xxx 代际未测试，大概率不支持」，
+  并补了商标归属句。
+- 相册 `Pictures/A6300/` 与文件名前缀 `A6300-` 不变：它们是照片来源标记，不是应用名。
+- **连接失败提示更具体**：总线上没有任何 USB 设备时，提示检查相机是否开机、改过 USB 模式后
+  关机重启；看到了设备但不是 PC Remote 时，单独提示模式不对。
+
+### 修复
+
+- 点「断开」不再一律提示「正在结束传输」：只有确实在拉取对象时才显示这句；空闲或取景时
+  显示「正在断开…」。
+- README 重写为面向使用者的说明（要求、安装、使用、原理、实测、隐私、限制），
+  截图移入 `docs/images/`。
+
 ## 1.1.0 — 2026-12-07
 
 ### 新增

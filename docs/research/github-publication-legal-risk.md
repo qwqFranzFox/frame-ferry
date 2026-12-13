@@ -5,26 +5,32 @@
 > 找到可核验的一手依据，给出务实的分级建议。涉及具体争议时请找执业律师。
 >
 > - 评估基准日：**2026-12-14**（时区 Asia/Shanghai）
-> - 评估对象：`dev.a6300.companion`，MIT，源码 + APK 经 GitHub 公开发布；不上架 Google Play，不上架中国应用商店
+> - 评估对象：`A6300 Companion`（现 **Frame Ferry / 帧渡**），MIT，源码 + APK 经 GitHub 公开发布；
+  不上架 Google Play，不上架中国应用商店
 > - 法域：美国、欧盟、中国、日本；平台规则单列（GitHub）
 > - 事实基线：以本仓库当前文件为准（见 §1），主 agent 已核实的事实直接引用
+>
+> **后续变更（2026-12-14）**：项目已更名为 **Frame Ferry（帧渡）**，图标改为手绘取景框 + 传递箭头，
+> 不再使用 α6300；包名也从 `dev.a6300.companion` 改为 `dev.frame.ferry`（发布前唯一的窗口）。
+> 本报告 §1 记录的是改名前的状态（旧应用名、旧包名、旧源码路径），风险结论仍适用；
+> 新身份见 `docs/adr/0010-frame-ferry-identity.md` 与 `docs/adr/0011-package-id-frame-ferry.md`。
 
 ---
 
 ## 0. 结论先行
 
-**总评：法律上基本站得住，但有三处“可见标识”需要先改；改完属于“可以直接发布”一档。**
+**总评：法律上基本站得住，但有两处“可见标识”值得先处理（图标最优先）；改完属于“可以直接发布”一档。**
 
 | 分级 | 含义 | 本项目 |
 |---|---|---|
 | A 可直接发布 | 现有形态下，主要风险均可由免责声明、黑盒事实、非商业性化解 | 协议文档、独立实现、无联网架构、无 Sony 二进制——这些部分属于 A |
-| **B 改几处再发布（推荐）** | 存在现实可触发的低—中风险，改动成本小于风险 | **整体结论**：改图标、名称加 `Unofficial`/改中性名、补 APK 内 MIT 许可文本 |
+| **B 改几处再发布（推荐）** | 存在现实可触发的低—中风险，改动成本小于风险 | **整体结论**：改图标、补 APK 内 MIT 许可文本；名称加 `Unofficial` 可选 |
 | C 先咨询律师 | 存在可能引发诉讼/跨境执行的问题，或事实不清 | 若作者确实看过 Sony 反编译代码；若计划收费/上架商店；若收到 Sony 函件 |
 
-三处**必改/优先改**（按风险从高到低）：
+三处**优先改**（按性价比从高到低）：
 
 1. **图标先去 `α`**：手写 `α6300` 是全项目最弱的一环；α 是索尼在相机类上使用的注册/著名标识，放在 App 图标上属于“标识来源”的使用，混淆/淡化风险都高于文字。
-2. **App 显示名加 `Unofficial`，更稳的是改中性名**；副标题用“for Sony ILCE-6300 (unofficial)”这类指示性表述。名称单独看有指示性使用的抗辩空间（见 §3.2、§3.4），但“名称 + α 图标”的组合会削弱抗辩，所以两项要一起处理。
+2. **App 显示名加 `Unofficial`（可选，但很便宜）**；想彻底降险再改中性名，副标题用“for Sony ILCE-6300 (unofficial)”这类指示性表述。名称单独看有指示性使用的抗辩空间（见 §3.2、§3.4），但“名称 + α 图标”的组合会削弱抗辩；先换图标，名字可以保留。
 3. **APK 里补 MIT 许可文本**（当前 APK 内没有 `LICENSE`/资产目录，很可能不满足 MIT 的“随副本附带声明”条件）。
 
 三处**建议改**：README 增加商标归属句；把“黑盒观测”的过程留痕（clean-room 记录）；在“关于”页加入源码链接与许可说明。
@@ -39,10 +45,10 @@
 
 | 事实 | 证据 |
 |---|---|
-| 应用名 `A6300 Companion`；包名 `dev.a6300.companion` | `app/res/values/strings.xml`、`app/AndroidManifest.xml` |
+| 应用名 `A6300 Companion`（现 Frame Ferry）；包名 `dev.a6300.companion`（现 `dev.frame.ferry`） | `app/res/values/strings.xml`、`app/AndroidManifest.xml` |
 | **没有** `INTERNET`、存储、位置等权限；只有 USB host feature | `app/AndroidManifest.xml`（逐行核对，无 `<uses-permission>`） |
 | 图标与品牌标记来自 CTO 手写扫描 `app/brand/handwriting.png`，由脚本生成，非索尼字体/官方 logo | `app/brand/make_icons.py`、`docs/adr/0009-handwritten-identity.md` |
-| **没有打包任何第三方字体**；界面用系统字体族 `sans-serif` / `serif` / `monospace` / `casual` | `app/src/dev/a6300/companion/ui/Theme.java`；`app/res` 下无 `font/` 目录 |
+| **没有打包任何第三方字体**；界面用系统字体族 `sans-serif` / `serif` / `monospace` / `casual` | `app/src/dev/frame/ferry/ui/Theme.java`；`app/res` 下无 `font/` 目录 |
 | 仓库内**没有** Sony 二进制、固件、密钥、反编译代码 | 全仓库检索；`docs/PROTOCOL.md` 开头声明 |
 | 协议知识声称来自黑盒观测（USB 抓包 + 设备行为） | `docs/PROTOCOL.md`、`README.md` |
 | 有明确免责声明（README + App 内“关于”） | `README.md`、`strings.xml` 的 `about_body` |
@@ -73,8 +79,8 @@
 
 | # | 风险 | 法域 | 主要依据 | 可能性 | 严重度 | 缓解 |
 |---|---|---|---|---|---|---|
-| 1 | App 名 `A6300` 被认定混淆性使用 | 美/欧/中/日 | Lanham Act §32/§43(a)；EUTMR Art. 9；《商标法》§57；日本《商標法》§25、§37 | 中 | 中 | 改中性名；副标题指示性使用 |
-| 2 | 手写 `α6300` 图标被认定模仿索尼标识 | 美/欧/中/日 | 同上 + 美国淡化/trade dress | 中 | 中高 | 换图标；不用 α 字形 |
+| 1 | App 名 `A6300` 被认定混淆性使用 | 美/欧/中/日 | Lanham Act §32/§43(a)；EUTMR Art. 9；《商标法》§57；日本《商標法》§25、§37 | 低—中 | 中 | 改中性名；副标题指示性使用 |
+| 2 | 手写 `α6300` 图标被认定模仿索尼标识 | 美/欧/中/日 | 同上 + 美国淡化/trade dress | 低—中 | 中高 | 换图标；不用 α 字形 |
 | 3 | README/文案提 `Sony`、`ILCE-6300` | 同上 | 指示性/描述性合理使用 | 低 | 低 | 保留免责声明 + 商标归属句 |
 | 4 | `PROTOCOL.md` 被主张为衍生作品 | 美/欧/中/日 | 17 U.S.C. §102(b)；CJEU C-406/10；《软件条例》§6 | 低 | 中 | 记录黑盒来源；不复制索尼文档 |
 | 5 | “看过反编译产物”导致清洁室污染 | 美/中 | Sega/Connectix；《软件条例》§17 | 低—中（取决于事实） | 高 | 代码审查、独立重写、留痕 |
@@ -86,7 +92,7 @@
 | 11 | EU 网络韧性法案（CRA） | 欧 | (EU) 2024/2847 Art. 2、Recital 15 | 极低 | 中 | 不商业化；商业化前合规 |
 | 12 | 中国产品责任/消保 | 中 | 《民法典》§1202、§506；《产品质量法》§2；《消保法》 | 低 | 中 | 免费、警告、非经营者 |
 | 13 | 日本产品责任/侵权 | 日 | 《製造物責任法》§2；《民法》§709 | 极低 | 中 | 警告 |
-| 14 | 平台下架（DMCA/商标） | GitHub | ToS §C、AUP §3、DMCA/Trademark Policy | 中低 | 中 | 清洁仓库；反通知准备 |
+| 14 | 平台下架（DMCA/商标） | GitHub | ToS §C、AUP §3、DMCA/Trademark Policy | 低—中 | 中 | 清洁仓库；反通知准备 |
 | 15 | 中国 App 备案/网安合规 | 中 | 工信部信管〔2023〕105 号；《网络安全法》§2；《个保法》§72 | 极低 | 低 | 不联网、不收集；上架前办理 |
 | 16 | 出口管制 | 美/中 | EAR Cat. 5 Pt. 2；《出口管制法》 | 极低 | 低 | 无加密 |
 | 17 | MIT/字体/构建产物合规 | 全球 | MIT；Apache-2.0 | 低（APK 缺许可文本） | 低 | APK 内置 LICENSE |
@@ -183,17 +189,21 @@
 | 方案 | 做法 | 残余风险 |
 |---|---|---|
 | **A（推荐）** | 显示名改中性名（如 `Shutter Relay` / `PTP Companion`）；副标题 `Unofficial companion for Sony ILCE-6300`；图标改为自有抽象标识（快门/光圈/传输符号），不含 α、不含 6300 | 低 |
-| B | 保留 `A6300` 但在前面加中性词、后面加 `Unofficial`；图标去掉 α，只保留文字；关于页加粗免责声明 | 中 |
-| C | 维持现状，仅加强免责声明与商标归属句 | 中高（不推荐） |
+| B | 保留 `A6300`，加 `Unofficial`；图标去掉 α；关于页加粗免责声明 | 低—中（推荐给想保留名字的人） |
+| C | 维持现状（含 α 图标），仅加强免责声明与商标归属句 | 低—中（可接受，但要有被要求改名的预案） |
+
+**最低折中**：如果你很珍视手写 α6300 的识别度，方案 B 的轻量版——**只换图标，名字保留**——已经去掉了最主要的视觉混淆；PMCA-RE/OpenMemories 的先例说明，单用 `Sony`/型号描述被追究的概率并不高。真正不建议的是“图标和名字都保持原样，且没有任何预案”。
 
 **具体到本仓库：**
 
-- `strings.xml` 的 `app_name` 改为中性名；`about_body` 保留“与 Sony Corporation 无任何关联”并加一句商标归属：
+- `strings.xml` 的 `app_name`：最低限度改成 `A6300 Companion (Unofficial)`；想更稳再用中性名。`about_body` 保留“与 Sony Corporation 无任何关联”并加一句商标归属：
   “Sony、α、ILCE-6300 是 Sony Corporation 或其关联公司的商标或注册商标。本应用与 Sony 无关联，未获授权或背书。”
-- 仓库名/README 标题同步改；README 首段保留“适用于索尼 ILCE-6300”的说明性表述（这是低风险的部分）。
+- 仓库名/README 标题：`a6300-companion` 是描述性的，可保留；若改显示名再同步。README 首段保留“适用于索尼 ILCE-6300”的说明性表述（这是低风险的部分）。
 - 图标重做：`app/brand/handwriting.png` 与 `make_icons.py` 可以保留为历史/设计资产，但**不要再用作出包图标**；或者让 CTO 重写一个与 α 无关的标记。
 - **App 内也不要再把 α 当成识别标志**：`ShutterScreen` 标题用的是 `R.drawable.brand_alpha`（α 单字）。它比桌面图标弱，但仍是同一标识的使用；若决定去 α，应一并替换（例如换成快门/光圈图形），至少不要让 α 成为 App 的“脸”。
-- **包名 `dev.a6300.companion` 和 `Pictures/A6300/` 可以保留**：它们不是面向用户的商标性使用，改动会破坏升级路径和图库兼容；残余风险很低。若追求彻底，可在下个大版本改包名，但不必要。
+- **包名与 `Pictures/A6300/` 不是主要风险**：它们不是面向用户的商标性使用，残余风险很低。
+  评估后实际处理：发布前把包名改成了 `dev.frame.ferry`（没有用户，是唯一的窗口，见 ADR-0011）；
+  `Pictures/A6300/` 与文件名前缀保留，因为它们是照片的来源标记，且能保持手机相册连续。
 - 不建议在图标上玩“手写所以不侵权”的论证：判断标准是视觉近似与来源指向，不是“是否用了索尼字体”。
 
 ---
@@ -500,6 +510,61 @@ GitHub 还提供 **Developer Defense Fund** 的独立法律咨询转介。**这�
 
 **解读（谨慎）**：这不能证明索尼“不会”投诉相机项目（公开 DMCA 库只是 GitHub 收到并公布的通知，可能不完整；且通知针对的是具体仓库，不是“某类技术”）；但它说明：索尼确实会用 GitHub DMCA 流程，且历史投诉集中在 **PS3 破解/影视内容**，不是相机互操作。**现实概率：低，但不是零。**
 
+### 8.4.1 索尼 DMCA 全量清单（GitHub 公开库，21 个文件）
+
+GitHub 的 [github/dmca](https://github.com/github/dmca) 只收录**版权**通知，不含商标投诉；因此这份清单不能用来判断“索尼会不会就 α 图标发商标投诉”。它只能回答：索尼在 GitHub 上实际发过哪些版权/DMCA 通知。
+
+21 个文件名含 “sony” 的文件中：
+
+- **19 个**是索尼相关实体发出/授权的通知；
+- **1 个**是用户对 2011-02-03 通知的 counter-notice（不是索尼发的）；
+- **1 个**是 Neosonyx（与索尼无关，只是名字里有 sony）。
+
+19 个通知按主题分四类：
+
+| 类别 | 数量 | 年份 | 代表目标 | 主张 |
+|---|---|---|---|---|
+| PlayStation 破解/密钥/固件 | 9 | 2011（5）、2017（2）、2020、2023 | `ps3keys`、`fail0verflow`（一次点名 1,160 个仓库）、DualShock 4 固件、`PS4-HEN`、Bloodborne 密钥 | 版权 + §1201（2011、2020） |
+| 影视盗版 | 5 | 2014、2023、2024（2）、2026 | XBMC/Kodi 插件、ProtoIPTV、RTS TV、Aniyomi 扩展、盗版 APK | 版权 |
+| 索尼 proprietary 源码/网站泄露 | 5 | 2018（2）、2019、2020（2） | `newsisAP`、Sony China 商城、`vinetoolkit`、`Aerospike` | 版权/商业秘密 |
+| 无关 | 1 | 2025 | Wolfteam 私服（Neosonyx） | 版权 |
+
+**逐条（按时间）**：
+
+| 日期 | 发出方 | 目标 | 内容 | 类型 |
+|---|---|---|---|---|
+| 2011-01-27 | SCEA | `kakaroto/ps3keys` 等 6 个仓库 | PS3 custom firmware / 密钥 | §1201 |
+| 2011-01-31 | SCEA | `xPreatorianx/ps3publictools` | PS3 custom firmware | §1201 |
+| 2011-02-03 | SCEA | 1,160 个仓库（1,159 个 `fail0verflow` fork + `SCEkrit`） | PS3 破解代码/密钥 | §1201 |
+| 2011-02-03 | （用户） | `hermesEOL/fail0verflow` | counter-notice，抗辩不侵权 | — |
+| 2011-06-07 | SCEA | `SonyPS3/scedev` | 专有代码/固件 + 商业秘密 | 版权/商业秘密 |
+| 2011-06-21 | SCEA | `jimmikaelkael/ps3mca-tool` | PS3 工具 + 商业秘密 | 版权/商业秘密 |
+| 2014-09-24 | Sony Pictures + Fox/DreamWorks/NFL/WWE/NDTV | 7 个 XBMC/Kodi 插件仓库 | 影视盗版流 | 版权 |
+| 2017-01-12 | SIE | `ds4user/ds4` | DualShock 4 手柄固件 | 版权 |
+| 2017-01-19 | SIE | `gasgas4/ds4` 等 5 个 fork | DualShock 4 固件 | 版权 |
+| 2018-11-27 | 索尼 AP 的供应商 | `liyq1406/newsisAP` | 专有项目源码 | 版权 |
+| 2018-11-29 | 同上 | `zhanght86/newsisAP` | 同上（fork） | 版权 |
+| 2019-06-14 | 索尼中国 | `schao1995/sony` | Sony China 商城源码 | 版权 |
+| 2020-04-07 | Sony Corporation / REACT | `yanboq/vinetoolkit` | 专有源码 | 版权 |
+| 2020-04-07 | Sony Corporation / REACT | `pradeepmandava/Aerospike` | 专有源码 | 版权 |
+| 2020-07-30 | SIEE / REACT | `andreesito69/PS4-HEN` | PS4 游戏种子 + 固件规避 | 版权 + §1201 |
+| 2023-10-11 | Sony Pictures / MarkScan | `donkybong/canales-USA` | ProtoIPTV 盗播 | 版权 |
+| 2023-11-29 | SIE | `D4rkMoons/CuS4-03173-Bl00dBorn` | Bloodborne 访问密钥/ROM 数据 | 版权 |
+| 2024-02-07 | Sony Pictures Networks / MarkScan | `cfft3.hkieca.com`（RTS TV App） | SonyLiv 盗播 | 版权 |
+| 2024-06-11 | Sony Pictures / MarkScan | `aniyomiorg/aniyomi-extensions` | 动漫盗版扩展 APK | 版权 |
+| 2025-03-10 | Neosonyx | `Dimarn/WolfteamRE` | Wolfteam 私服（与索尼无关） | 版权 |
+| 2026-04-08 | Sony Pictures / MarkScan | `flashback09175914/testapk` | 盗版影视 APK | 版权 |
+
+**关键结论**：
+
+- **没有一条**涉及相机、PTP、PC Remote、Imaging Edge、ILCE、α 或相机固件。所有 “firmware” 都是 PS3/PS4 主机或 DualShock 手柄。
+- 索尼最激进的一次是 2011 年 PS3 破解：针对 `ps3keys`、`fail0verflow` 等，一次点名 1,160 个 fork，明确援引 §1201 “circumvention device”。这与本项目（无密钥、无 TPM、无破解）不是同一类事实。
+- 2011 年有 1 条 counter-notice，说明被点名者可以反通知；公开文件不记录结果。
+- 2014 年的通知是索尼影业 + Fox + DreamWorks + NFL + WWE + NDTV 的联合通知，不是索尼单独发。
+- 2023 年后索尼影业的通知基本由 MarkScan 代理，目标是 IPTV/盗版 App/扩展，不是硬件互操作。
+
+**对本案的意义**：这份清单支持“索尼不会因为相机协议逆向而发 DMCA”的判断；它**不能**支持“索尼不会因为 α 图标发商标投诉”——后者根本不进 DMCA 库。两者要分开看。
+
 ### 8.5 应对预案（建议写进 `docs/`，不必公开细节）
 
 1. 收到 DMCA：先读通知，判断是否点名了具体文件；在 1 个工作日内删除/修改被点名内容（保留其余），并书面告知 GitHub。
@@ -589,34 +654,59 @@ GitHub 还提供 **Developer Defense Fund** 的独立法律咨询转介。**这�
 | 索尼官方 PC Remote | 官方功能 | 索尼帮助指南明确记载 `USB Connection → PC Remote` 用于 Remote Camera Control（[官方帮助](https://helpguide.sony.net/ilc/1540/v1/en/contents/TP0000808677.html)）——**说明“主机读相机”是索尼设计内的用法** |
 | GitHub DMCA 记录 | 平台投诉 | 21 条 Sony 相关通知，集中在 PS3/影视，无相机协议条目（见 §8.4） |
 
-### 12.2 现实概率判断
+### 12.2 同类项目的实际存活情况（重要的反面证据）
+
+“很多第三方框架也没按这个做”是对的，而且可以核验。公开的索尼相机逆向项目里，规模最大的几个至今都还在：
+
+| 项目 | 起始 | 规模（2026-12-14） | 做法 | 现状 |
+|---|---|---|---|---|
+| [ma1co/Sony-PMCA-RE](https://github.com/ma1co/Sony-PMCA-RE) | 2015-05 | 3,186 stars | 仓库名直接含 `Sony`；README 讲 PMCA、固件 dump、装第三方 App | 仍公开；未见公开的索尼诉讼/DMCA |
+| [ma1co/OpenMemories-Tweak](https://github.com/ma1co/OpenMemories-Tweak) | 2016-04 | 1,485 stars | 直接改相机设置、开 telnet/adb | 仍公开 |
+| [ma1co/OpenMemories-Framework](https://github.com/ma1co/OpenMemories-Framework) | 2016-03 | 286 stars | 给索尼相机写 Android App 的框架 | 仍公开 |
+| libgphoto2 / gphoto2 | 2000 年代 | 大型 | 支持 Sony PTP | 仍公开、被广泛分发 |
+
+这些项目比本项目**更具侵入性**（dump 固件、装自定义 App、开 telnet），却长期没有公开的执法记录。这说明：
+
+- 索尼对“开发者向的相机逆向工具”实际容忍度很高；
+- 仅用 `Sony`/`PMCA` 描述“兼容/逆向对象”，通常不足以触发行动；
+- 本项目被立刻追究的**现实概率**，应显著低于“法律上存在请求权”的直觉。
+
+但这条证据有三个边界，不能直接推出“本项目怎么做都行”：
+
+1. **幸存者偏差**：我们看到的是活下来的项目；被 C&D 后悄悄改名/删除的项目不会留在搜索结果里。
+2. **使用方式不同**：PMCA-RE/OpenMemories 是在 **repo 名、README、工具名**里用 `Sony`/`PMCA` 作描述，不是把 **α 商标做成一个消费级 App 的桌面图标**。前者更接近指示性使用；后者是“标识来源”，也是品牌团队最敏感的一类使用。
+3. **容忍不是许可**：商标权人可以选择性执法；今天不追究，不等于明天不追究；项目越出圈，被注意到的概率越高。
+
+**结论**：这些先例把“被追究的概率”往下拉，但没有把“图标的法律风险”变成零。它们支持“可以发布”，不支持“α 图标因此就安全”。
+
+### 12.3 现实概率判断
 
 - **被刑事追究**：几乎不可能（无破解保护、无盗版、无商业规模）。
 - **被民事起诉**：低。索尼的诉讼对象通常是“破解 copy protection / 泄露密钥 / 大规模盗版”，不是“互操作工具”。Connectix 案还输了。
-- **被发 C&D/平台投诉**：**中低**，且**主要驱动是商标（名称/图标）而非协议**。这是最现实的触发点。
-- **被 GitHub 下架**：低—中；若发生，最可能是商标投诉或 DMCA，而不是 §1201。
+- **被发 C&D/平台投诉**：**低—中**（研究判断，约 5–15%），且**主要驱动是商标（名称/图标）而非协议**。这是最现实的触发点，但同类项目十年的存活记录说明它并不高。
+- **被 GitHub 下架**：低；若发生，最可能是商标投诉或 DMCA，而不是 §1201。
 - **被用户索赔**：极低；相机锁死是可恢复的，且已警告。
 
-**一句话**：法律上最站得住的是“协议实现”，最站不住的是“名字和图标”。把后者改掉，整体风险就从“中”降到“低”。
+**一句话**：法律上最站得住的是“协议实现”，最站不住的是“名字和图标”。但“最站不住”不等于“很可能被追究”——同类项目活了十年；改图标是成本最低的保险，不是发布的前提。
 
 ---
 
 ## 13. 发布前 checklist
 
-### 必须做（发布前）
+### 必须做（发布前，低成本、直接降险）
 
-- [ ] **改 App 显示名**：`strings.xml` 的 `app_name` 改为不含 `A6300` 的中性名。
-- [ ] **改仓库名/README 标题**：与显示名一致；不要用 `a6300` 作为仓库主标识。
-- [ ] **改图标**：出包图标不含 `α`、不含 `6300`；`ic_launcher_*` 与 `brand_*` 重新生成。
-- [ ] **副标题/说明**：用 `Unofficial companion for Sony ILCE-6300` 这类指示性表述。
+- [ ] **改图标**：出包图标不含 `α`、不含 `6300`；`ic_launcher_*` 与 `brand_*` 重新生成；App 内 `brand_alpha` 一并替换。
 - [ ] **APK 内补 MIT**：`assets/LICENSE` 或“关于 → 开源许可”页面，含版权行与 MIT 全文。
 - [ ] **商标归属句**：README 与“关于”页加 “Sony、α、ILCE-6300 是 Sony Corporation 的商标或注册商标；本应用与 Sony 无关联，未获授权或背书。”
 - [ ] **保留现有警告**：“可能导致相机需要拔插 USB 或拔电池才能恢复。无任何担保。”不要弱化。
 - [ ] **确认仓库无 Sony 二进制/固件/密钥/反编译产物**：再跑一次全仓库检索（含 git 历史）。
 - [ ] **确认 `PROTOCOL.md` 为独立描述**：没有大段照抄索尼文档；保留“黑盒观测”的来源说明。
 
-### 建议做
+### 建议做（按风险偏好，不是发布前提）
 
+- [ ] **App 显示名加 `Unofficial`**：`A6300 Companion (Unofficial)`；或改中性名，副标题用 `for Sony ILCE-6300`。
+- [ ] **仓库名/README 标题**：可保留 `a6300-companion`（描述性）；若改名，与显示名一致。
+- [ ] **副标题/说明**：用 `Unofficial companion for Sony ILCE-6300` 这类指示性表述。
 - [ ] `docs/CLEANROOM.md`：记录黑盒来源、独立实现、代码审查（不必公开细节）。
 - [ ] 代码相似性自查：与任何反编译产物比对命名/结构/注释。
 - [ ] README 加“非官方/无关联”到首屏可见位置（现在已有，保持）。
@@ -709,7 +799,7 @@ GitHub 还提供 **Developer Defense Fund** 的独立法律咨询转介。**这�
 ## 16. 结语（给主 agent 的三句话）
 
 1. **协议实现不是问题**：黑盒、独立、无规避、无 Sony 代码，四法域下都站得住；DMCA §1201 没有适用基础。
-2. **图标是主要问题，名称是次要问题**：手写 `α6300` 当图标，是“标识来源”的商标性使用，风险最高；`A6300` 当 App 名有指示性使用的抗辩空间，但“名称 + α 图标”的组合会削弱抗辩。最现实的后果是 GitHub 商标投诉或 C&D，不是诉讼。
+2. **图标是主要问题，名称是次要问题**：手写 `α6300` 当图标，是“标识来源”的商标性使用，风险最高；`A6300` 当 App 名有指示性使用的抗辩空间，但“名称 + α 图标”的组合会削弱抗辩。最现实的后果是 GitHub 商标投诉或 C&D，不是诉讼——而且同类项目活了十年，概率不高。
 3. **先改再发**：改显示名、改图标、APK 补 MIT 文本，三件事做完即可发布；若作者曾看过反编译代码，先做清洁室自查，再发。
 
 ---

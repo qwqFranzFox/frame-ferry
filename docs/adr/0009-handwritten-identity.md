@@ -1,6 +1,10 @@
 # ADR-0009：手写 α6300 作为图标与品牌标记
 
-- 状态：已接受（已上机验证：OnePlus Pad / Android 16，2026-12-07）
+> **后续变更（2026-12-14）**：应用更名为 **Frame Ferry（帧渡）**，图标改为手绘取景框 + 传递箭头，
+> 不再使用 α6300；本 ADR 记录的是旧身份，保留作为设计史料。旧扫描件 `app/brand/handwriting.png`
+> 仍在仓库里，但不再被 `make_icons.py` 读取，也不参与出包。见 ADR-0010。
+
+- 状态：**已被 ADR-0010 取代**（2026-12-14；原状态：已接受，2026-12-07 已上机验证）
 - 日期：2026-12-07
 - 相关：`app/brand/handwriting.png`、`app/brand/make_icons.py`、
   `app/res/drawable-xxxhdpi/ic_launcher_foreground.png`、`app/res/drawable-nodpi/brand_*.png`
