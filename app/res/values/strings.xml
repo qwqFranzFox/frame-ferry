@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">A6300 Companion</string>
+    <string name="about_title">关于</string>
+    <string name="about_version">版本 %1$s（build %2$d）</string>
+    <string name="about_body">把索尼 ILCE-6300 当成手机的外接相机：在相机上按快门，照片自动拉进手机，再交给修图 App。\n\n协议知识全部来自黑盒观测（USB 抓包与设备行为），实现是独立的。\n\n本应用与 Sony Corporation 无任何关联，未获其授权或背书。\n\n调试：长按左上角的 A6300 标识可以显示或隐藏日志。\n\n使用本应用可能导致相机需要拔插 USB 或拔电池才能恢复。无任何担保。</string>
+    <string name="about_ok">好</string>
+</resources>

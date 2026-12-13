@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palette. Kept here (not only in Java) so the launcher icon and any
+         future XML theme share the exact same values as the programmatic UI. -->
+    <color name="bg">#FF0A0C10</color>
+    <color name="surface">#FF12161D</color>
+    <color name="surface2">#FF1A202B</color>
+    <color name="line">#1FFFFFFF</color>
+    <color name="text">#FFEDF1F7</color>
+    <color name="muted">#FF8B94A3</color>
+    <color name="accent">#FFFF5A2B</color>
+    <color name="accent_pressed">#FFF0491C</color>
+    <color name="ok">#FF35D07F</color>
+    <color name="error">#FFFF4D4F</color>
+    <color name="warn">#FFFFB020</color>
+    <color name="ic_launcher_background">#FFF4EFE3</color>
+</resources>
